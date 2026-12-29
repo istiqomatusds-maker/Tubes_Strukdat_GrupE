@@ -46,3 +46,31 @@ void tampilKurir(ListKurir L) {
         }
     }
 }
+
+// I.S. List kurir tersedia dan ID yang dicari diketahui.
+// F.S. Menghasilkan alamat kurir jika ditemukan,
+// atau nullptr jika tidak ditemukan.
+addressKurir cariKurir(ListKurir L, string id) {
+    addressKurir P = L.first;
+
+    while (P != nullptr && P->info.id != id) {
+        P = P->next;
+    }
+
+    return P;
+}
+
+// I.S. List kurir tersedia, ID kurir dan data paket diketahui.
+// F.S. Paket ditambahkan ke kurir jika ID ditemukan.
+void tambahPaketKeKurir(ListKurir &L, string id, infotypePaket data) {
+    addressKurir P = cariKurir(L, id);
+
+    if (P != nullptr) {
+        addressPaket Q = alokasiPaket(data);
+        insertLastPaket(P->firstPaket, Q);
+
+        cout << "Paket berhasil ditambahkan.\n";
+    } else {
+        cout << "Kurir tidak ditemukan.\n";
+    }
+}
