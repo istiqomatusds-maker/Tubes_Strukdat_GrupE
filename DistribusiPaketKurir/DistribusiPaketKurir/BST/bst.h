@@ -1,0 +1,36 @@
+
+#ifndef BST_H
+#define BST_H
+
+#include "../MLL/paket.h"
+
+// Node BST
+struct elmBST {
+    addressPaket info;
+    elmBST* left;
+    elmBST* right;
+};
+
+typedef elmBST* addressBST;
+
+// Deklarasi fungsi BST
+void createBST(addressBST &root);
+addressBST alokasiBST(addressPaket paket);
+addressBST insertBST(addressBST root, addressPaket paket);
+addressBST cariBST(addressBST root, string noResi);
+void inOrder(addressBST root);
+void preOrder(addressBST root);
+void postOrder(addressBST root);
+string minBST(addressBST root);
+string maxBST(addressBST root);
+int tinggiBST(addressBST root);
+int jumlahNodeBST(addressBST root);
+addressBST hapusBST(addressBST root, string noResi);
+
+void hapusPaketTerintegrasi(
+    addressBST &root,
+    addressPaket &firstPaket,
+    string noResi
+);
+    
+#endif
