@@ -22,4 +22,9 @@ struct elmPaket {
 
 typedef elmPaket* addressPaket;
 
+// Deklarasi fungsi
+addressPaket alokasiPaket(infotypePaket data);
+void insertLastPaket(addressPaket &firstPaket, addressPaket P);
+void tampilPaket(addressPaket firstPaket);
+
 #endif
