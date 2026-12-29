@@ -1,13 +1,22 @@
 
+#include <iostream>
 #include "MLL/kurir.h"
+#include "BST/bst.h"
+
+using namespace std;
 
 int main() {
     ListKurir L;
     infotypeKurir dataKurir;
     infotypePaket dataPaket;
+
     addressKurir P;
+    addressPaket Q;
+    addressPaket hasil;
+    addressBST root;
 
     createListKurir(L);
+    createBST(root);
 
     // Menambahkan kurir
     dataKurir.id = "K001";
@@ -24,7 +33,10 @@ int main() {
     dataPaket.berat = 2.5;
     dataPaket.status = "Diproses";
 
-    insertLastPaket(P->firstPaket, alokasiPaket(dataPaket));
+    tambahPaketKeKurir(L, "K001", dataPaket);
+
+    Q = cariPaket(P->firstPaket, "PKT001");
+    root = insertBST(root, Q);
 
     // Menambahkan paket kedua
     dataPaket.noResi = "PKT002";
@@ -33,13 +45,50 @@ int main() {
     dataPaket.berat = 1.5;
     dataPaket.status = "Dikirim";
 
-    insertLastPaket(P->firstPaket, alokasiPaket(dataPaket));
+    tambahPaketKeKurir(L, "K001", dataPaket);
 
-    // Menampilkan data
+    Q = cariPaket(P->firstPaket, "PKT002");
+    root = insertBST(root, Q);
+
+    // Menampilkan data kurir
     tampilKurir(L);
 
+    // Menghapus paket dari BST dan MLL
+    hapusPaketTerintegrasi(root, P->firstPaket, "PKT001");
+
+    // Menampilkan paket setelah penghapusan
     cout << "\n=== DAFTAR PAKET KURIR ===\n";
     tampilPaket(P->firstPaket);
 
+    // Mencari paket melalui BST
+    addressBST cari = cariBST(root, "PKT002");
+
+    if (cari != nullptr) {
+        hasil = cari->info;
+
+        cout << "\n=== PAKET DITEMUKAN ===\n";
+        cout << "No Resi  : " << hasil->info.noResi << endl;
+        cout << "Penerima : " << hasil->info.penerima << endl;
+        cout << "Alamat   : " << hasil->info.alamat << endl;
+        cout << "Berat    : " << hasil->info.berat << " kg" << endl;
+        cout << "Status   : " << hasil->info.status << endl;
+    } else {
+        cout << "Paket tidak ditemukan.\n";
+    }
+
+    cout << "\n=== BST IN-ORDER ===\n";
+    inOrder(root);
+
+    cout << "\n=== BST PRE-ORDER ===\n";
+    preOrder(root);
+
+    cout << "\n=== BST POST-ORDER ===\n";
+    postOrder(root);
+
+    cout << "\nJumlah Node : " << jumlahNodeBST(root) << endl;
+    cout << "Tinggi BST  : " << tinggiBST(root) << endl;
+    cout << "Minimum     : " << minBST(root) << endl;
+    cout << "Maksimum    : " << maxBST(root) << endl;
+    
     return 0;
 }
