@@ -26,5 +26,7 @@ typedef elmPaket* addressPaket;
 addressPaket alokasiPaket(infotypePaket data);
 void insertLastPaket(addressPaket &firstPaket, addressPaket P);
 void tampilPaket(addressPaket firstPaket);
+void hapusPaket(addressPaket &firstPaket, string noResi);
+addressPaket cariPaket(addressPaket firstPaket, string noResi);
 
 #endif
