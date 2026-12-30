@@ -11,9 +11,9 @@ int main() {
     infotypePaket dataPaket;
 
     addressKurir P;
-    addressPaket Q;
     addressPaket hasil;
     addressBST root;
+    addressBST cari;
 
     createListKurir(L);
     createBST(root);
@@ -33,10 +33,7 @@ int main() {
     dataPaket.berat = 2.5;
     dataPaket.status = "Diproses";
 
-    tambahPaketKeKurir(L, "K001", dataPaket);
-
-    Q = cariPaket(P->firstPaket, "PKT001");
-    root = insertBST(root, Q);
+    tambahPaketTerintegrasi(L, root, "K001", dataPaket);
 
     // Menambahkan paket kedua
     dataPaket.noResi = "PKT002";
@@ -45,10 +42,7 @@ int main() {
     dataPaket.berat = 1.5;
     dataPaket.status = "Dikirim";
 
-    tambahPaketKeKurir(L, "K001", dataPaket);
-
-    Q = cariPaket(P->firstPaket, "PKT002");
-    root = insertBST(root, Q);
+    tambahPaketTerintegrasi(L, root, "K001", dataPaket);
 
     // Menampilkan data kurir
     tampilKurir(L);
@@ -61,7 +55,7 @@ int main() {
     tampilPaket(P->firstPaket);
 
     // Mencari paket melalui BST
-    addressBST cari = cariBST(root, "PKT002");
+    cari = cariBST(root, "PKT002");
 
     if (cari != nullptr) {
         hasil = cari->info;
@@ -76,6 +70,7 @@ int main() {
         cout << "Paket tidak ditemukan.\n";
     }
 
+    // Menampilkan traversal BST
     cout << "\n=== BST IN-ORDER ===\n";
     inOrder(root);
 
@@ -85,10 +80,14 @@ int main() {
     cout << "\n=== BST POST-ORDER ===\n";
     postOrder(root);
 
+    // Informasi BST
     cout << "\nJumlah Node : " << jumlahNodeBST(root) << endl;
     cout << "Tinggi BST  : " << tinggiBST(root) << endl;
-    cout << "Minimum     : " << minBST(root) << endl;
-    cout << "Maksimum    : " << maxBST(root) << endl;
-    
+
+    if (root != nullptr) {
+        cout << "Minimum     : " << minBST(root) << endl;
+        cout << "Maksimum    : " << maxBST(root) << endl;
+    }
+
     return 0;
 }
