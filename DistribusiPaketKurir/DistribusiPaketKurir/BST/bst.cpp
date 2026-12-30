@@ -200,3 +200,27 @@ void hapusPaketTerintegrasi(
         cout << "Paket tidak ditemukan.\n";
     }
 }
+
+// I.S. List kurir dan BST tersedia.
+// F.S. Paket ditambahkan ke MLL dan BST jika data valid.
+void tambahPaketTerintegrasi(
+    ListKurir &L,
+    addressBST &root,
+    string idKurir,
+    infotypePaket data
+) {
+    addressKurir K = cariKurir(L, idKurir);
+
+    if (K == nullptr) {
+        cout << "Kurir tidak ditemukan.\n";
+    } else if (cariBST(root, data.noResi) != nullptr) {
+        cout << "Nomor resi sudah digunakan.\n";
+    } else {
+        addressPaket P = alokasiPaket(data);
+
+        insertLastPaket(K->firstPaket, P);
+        root = insertBST(root, P);
+
+        cout << "Paket berhasil ditambahkan.\n";
+    }
+}
