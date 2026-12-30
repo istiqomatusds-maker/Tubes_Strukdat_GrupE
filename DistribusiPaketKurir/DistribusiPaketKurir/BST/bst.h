@@ -3,6 +3,7 @@
 #define BST_H
 
 #include "../MLL/paket.h"
+#include "../MLL/kurir.h"
 
 // Node BST
 struct elmBST {
@@ -31,6 +32,13 @@ void hapusPaketTerintegrasi(
     addressBST &root,
     addressPaket &firstPaket,
     string noResi
+);
+
+void tambahPaketTerintegrasi(
+    ListKurir &L,
+    addressBST &root,
+    string idKurir,
+    infotypePaket data
 );
     
 #endif
